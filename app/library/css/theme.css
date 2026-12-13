@@ -252,3 +252,21 @@ input::placeholder { color: var(--text-dim); }
 @media (prefers-color-scheme: light) {
   .cal-artifact .art-cap__note, .book-detail__artifact .art-cap__note, .site-dive__fig .art-cap__note { color: var(--text-secondary) !important; }
 }
+
+/* ── INVISIBLE TAP AREAS (touch only) ──
+   Controls that paint smaller than 44px get a transparent ::before that grows the part you can
+   press. Nothing is drawn, nothing moves. Wrapped rows grow only by half their gap so two
+   neighbouring controls never share pressable area. */
+@media (pointer: coarse) {
+  .filter-pill, .deity-filter-pill, .tap-ext, .site-dive__links a { position: relative; }
+  .filter-pill::before, .deity-filter-pill::before,
+  .tap-ext::before, .site-dive__links a::before {
+    content: ""; position: absolute; inset: var(--hit-y, 0px) var(--hit-x, 0px);
+  }
+  .filter-pill, .deity-filter-pill { --hit-y: -2.8px; }
+  .tap-ext { --hit-y: -4.8px; }
+  /* padding grows the pressable area, the equal negative margin gives the layout space back (no ::before: keeps text rendering untouched) */
+  .tab-credits summary { padding: 6px 0 20px; margin: -6px 0 -20px; } /* the tab rail above covers anything higher than 6px */
+  .tab-credits[open] summary { padding-bottom: 0; margin-bottom: 0; } /* the credit links sit right below it */
+  .site-dive__links a { --hit-y: -8.8px; --hit-x: -5.7px; }
+}

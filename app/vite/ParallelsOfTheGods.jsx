@@ -585,6 +585,13 @@ function SourceMapApp({ data, onReload }) {
         @media (pointer: coarse) {
           .seg-btn { min-height: 44px; }
           header button { min-width: 44px; min-height: 44px; }
+          /* Invisible tap area: a transparent ::before grows what a thumb can press; nothing is drawn or moved. */
+          .hit44 { position: relative; }
+          .hit44::before { content: ""; position: absolute; inset: -13px; }
+          .hit44--sel::before { inset: -6px -14px -22px; }
+          .hit44--btn::before { inset: -3px 0; }
+          .hit44--chip::before { inset: -2px; } /* chips sit 4px apart: grow by half the gap only */
+          .hit44--handle { padding-top: 12px !important; margin-top: -8px; } /* padding grows the press area upward (kept inside the sheet), the margin gives the layout space back */
         }
         @media (max-width: 600px) { .deity-chip { max-width: none !important; flex: 1 1 100%; } }
         @media (prefers-reduced-transparency: reduce) {
@@ -1091,6 +1098,7 @@ function DetailSheet({ facet, deity, tradition, facetById, deityById, traditionB
         }}>
           <button
             onClick={onClose}
+            className="hit44--handle"
             style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}
             aria-label="Close"
           >
@@ -1109,7 +1117,7 @@ function DetailSheet({ facet, deity, tradition, facetById, deityById, traditionB
             }}>
               {tradition?.name || deity.tradition_id}
             </span>
-            <button onClick={onClear} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }} aria-label="Clear selection">
+            <button onClick={onClear} className="hit44 hit44--sel" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }} aria-label="Clear selection">
               <X size={16} />
             </button>
           </div>
@@ -1320,7 +1328,7 @@ function ParallelsTab({ relatedFacetIds, explicitParallels, facetById, deityById
           <button
             key={f.id}
             onClick={() => setSpecFilter(f.id)}
-            className="marginalia"
+            className="marginalia hit44 hit44--chip"
             style={{
               padding: '2px 7px',
               fontSize: '12px',
@@ -1345,7 +1353,7 @@ function ParallelsTab({ relatedFacetIds, explicitParallels, facetById, deityById
                 key={t}
                 onClick={() => toggleType(t)}
                 title={`Filter by evidence type: ${t}`}
-                className="marginalia"
+                className="marginalia hit44 hit44--chip"
                 style={{
                   padding: '2px 7px',
                   fontSize: '12px',
@@ -1589,7 +1597,7 @@ function SitesTab({ deity, entry }) {
           </li>
         ))}
       </ul>
-      <button onClick={browseAll} style={{ background: 'var(--sm-accent)', color: 'var(--sm-on-accent, #fff)', border: 'none', borderRadius: 8, padding: '9px 14px', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>
+      <button onClick={browseAll} className="hit44 hit44--btn" style={{ background: 'var(--sm-accent)', color: 'var(--sm-on-accent, #fff)', border: 'none', borderRadius: 8, padding: '9px 14px', fontSize: 14, cursor: 'pointer', fontFamily: 'inherit' }}>
         See all {rows.length.toLocaleString('en-US')} in Holy Sites
       </button>
       <p style={{ fontSize: 11, color: 'var(--sm-muted)', marginTop: 10 }}>Source: Wikidata (CC0). Only sites with a recorded dedication are counted.</p>
@@ -1666,7 +1674,7 @@ function AboutModal({ meta, parallels = [], onClose: closeNow, origin }) {
                 Parallels of the Gods
               </h2>
             </div>
-            <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }}>
+            <button onClick={onClose} className="hit44" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }}>
               <X size={18} />
             </button>
           </div>
@@ -1876,7 +1884,7 @@ function CompareModal({ facets, deityById, traditionById, parallels, initialFace
               <div className="marginalia">Compare two figures</div>
               <h2 style={{ fontSize: '20px', fontWeight: 600, color: 'var(--sm-text)', lineHeight: 1.1 }}>Side by side</h2>
             </div>
-            <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }}><X size={18} /></button>
+            <button onClick={onClose} className="hit44" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--sm-muted)' }}><X size={18} /></button>
           </div>
           <div style={{ display: 'flex', gap: 12, marginTop: 12 }}>
             <div style={{ flex: 1 }}><Picker value={aId} onChange={setAId} /></div>
