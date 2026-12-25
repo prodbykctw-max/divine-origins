@@ -190,7 +190,7 @@ export default function App() {
 
 function LoadingScreen() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--sm-void)', color: 'var(--sm-text)', fontFamily: '"Noto Sans", system-ui, sans-serif' }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--sm-void)', color: 'var(--sm-text)', fontFamily: '"KCTW Hand", "Noto Sans", system-ui, sans-serif' }}>
       <div className="text-center">
         <div className="text-2xl italic">Loading the Source Map…</div>
       </div>
@@ -430,7 +430,7 @@ function SourceMapApp({ data, onReload }) {
       minHeight: '100vh',
       background: 'var(--sm-canvas)',
       color: 'var(--sm-text)',
-      fontFamily: '"Noto Sans", system-ui, sans-serif',
+      fontFamily: '"KCTW Hand", "Noto Sans", system-ui, sans-serif',
     }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
@@ -1611,7 +1611,7 @@ function TagsTab({ facet }) {
             border: '1px solid rgb(var(--sm-accent-rgb) / 0.3)',
             borderRadius: '2px',
             color: 'var(--sm-text2)',
-            fontFamily: '"Noto Sans", system-ui, sans-serif',
+            fontFamily: '"KCTW Hand", "Noto Sans", system-ui, sans-serif',
           }}>
             {tag}
           </span>
@@ -1848,7 +1848,7 @@ function CompareModal({ facets, deityById, traditionById, parallels, initialFace
               padding: '2px 6px', fontSize: 12, borderRadius: 2,
               background: sharedTags.includes(tag) ? '#3f6e5e' : 'rgb(var(--sm-accent-rgb) / 0.12)',
               color: sharedTags.includes(tag) ? '#ffffff' : 'var(--sm-text2)',
-              fontFamily: '"Noto Sans", system-ui, sans-serif',
+              fontFamily: '"KCTW Hand", "Noto Sans", system-ui, sans-serif',
             }}>{tag}</span>
           ))}
         </div>
@@ -1895,7 +1895,7 @@ function CompareModal({ facets, deityById, traditionById, parallels, initialFace
           {sharedTags.length ? (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
               {sharedTags.map(t => (
-                <span key={t} style={{ padding: '2px 6px', fontSize: 12, borderRadius: 2, background: '#3f6e5e', color: '#ffffff', fontFamily: '"Noto Sans", system-ui, sans-serif' }}>{t}</span>
+                <span key={t} style={{ padding: '2px 6px', fontSize: 12, borderRadius: 2, background: '#3f6e5e', color: '#ffffff', fontFamily: '"KCTW Hand", "Noto Sans", system-ui, sans-serif' }}>{t}</span>
               ))}
             </div>
           ) : (

@@ -200,14 +200,14 @@ function buildBookDetail(text) {
   // Content panel (right)
   const calendarSection = text.calendarNote ? `
     <div class="info-block info-block--texts" style="margin-top:1rem">
-      <span class="info-block__label">📅 CALENDAR SYSTEM EMBEDDED IN THIS TEXT</span>
+      <span class="info-block__label"> CALENDAR SYSTEM EMBEDDED IN THIS TEXT</span>
       <p>${text.calendarNote}</p>
     </div>
   ` : '';
 
   const conflictsSection = text.conflicts?.length ? `
     <div class="info-block info-block--tradition" style="margin-top:1rem">
-      <span class="info-block__label">⚡ CALENDAR / CANON CONFLICTS</span>
+      <span class="info-block__label"> CALENDAR / CANON CONFLICTS</span>
       <ul style="padding-left:1rem;display:grid;gap:0.3rem">
         ${text.conflicts.map(c => `<li style="font-size:0.85rem;color:var(--text-secondary)">${c}</li>`).join('')}
       </ul>
@@ -216,7 +216,7 @@ function buildBookDetail(text) {
 
   const sourcesSection = text.textSources?.length ? `
     <div class="info-block" style="border-color:var(--teal);margin-top:1rem">
-      <span class="info-block__label" style="color:var(--teal)">📚 TEXTUAL SOURCES</span>
+      <span class="info-block__label" style="color:var(--teal)"> TEXTUAL SOURCES</span>
       <ul style="list-style:none;display:grid;gap:0.3rem">
         ${text.textSources.map(s => `
           <li style="font-family:var(--font-mono);font-size: 0.75rem;letter-spacing: 0;
