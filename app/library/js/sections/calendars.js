@@ -74,7 +74,7 @@ function buildCalPanel(c, idx) {
 
   const conflictsHTML = c.conflicts?.length ? `
     <div class="info-block info-block--tradition">
-      <span class="info-block__label">⚡ Conflicts with Other Systems</span>
+      <span class="info-block__label"> Conflicts with Other Systems</span>
       <ul style="padding-left:1rem;display:grid;gap:0.35rem">
         ${c.conflicts.map(x => `<li style="font-size:0.85rem;color:var(--text-secondary)">${x}</li>`).join('')}
       </ul>
