@@ -1,4 +1,16 @@
-# The Source Map — Specification Package
+# Divine Origins
+
+### ▶ [Open the live app: divine-origins.pages.dev](https://divine-origins.pages.dev/)
+
+A free comparative theology library for phone and desktop. Compare creator gods, sacred texts and
+calendars across the world's religious traditions, with photos of the manuscripts and a 3D map of
+1,744 deities.
+
+**Looking for the app's code?** It's on the [`main` branch](https://github.com/prodbykctw-max/divine-origins/tree/main/app). This branch holds the specification and data it was built from.
+
+---
+
+## The Source Map: specification package
 
 > *Every culture has named the divine differently — but the structures repeat. The unknowable Source. The Most High and the divine council. The craftsman-god who shaped this world. The rulers who govern it. The light-bringers who descend to wake us up.*
 
