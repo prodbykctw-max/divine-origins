@@ -1,4 +1,17 @@
-# The Source Map — Specification Package
+# Divine Origins
+
+### ▶ [Open the live app: divine-origins.pages.dev](https://divine-origins.pages.dev/)
+
+A free comparative theology library for phone and desktop. Compare creator gods, sacred texts and
+calendars across the world's religious traditions, with photos of the manuscripts and a 3D map of
+1,744 deities.
+
+Built with React, Three.js and one self-contained HTML build. The app code is in [`app/`](app/), and
+[`QUICKSTART.md`](QUICKSTART.md) shows how to run it.
+
+---
+
+## The Source Map: specification package
 
 > *Every culture has named the divine differently — but the structures repeat. The unknowable Source. The Most High and the divine council. The craftsman-god who shaped this world. The rulers who govern it. The light-bringers who descend to wake us up.*
 
@@ -85,15 +98,7 @@ Critical balance is provided through Hanegraaff, Karen King, Michael Williams, M
 
 ## Status
 
-This is a specification package — not running code. The next step is for a development chat to:
-
-1. Expand each node in the initial node list to a full data record per the schema
-2. Generate a JSON seed file
-3. Build the canvas UI with the four-tier layout
-4. Implement drag-to-connect, side-panel detail, filters, and view-mode toggles
-5. Wire in the scholarly-mode panel and the practices layer
-
-The master prompt in `methodology/master-prompt.md` is designed to be handed to that chat as the source of truth.
+The app is live at https://divine-origins.pages.dev/. This specification is what it was built from.
 
 ---
 
